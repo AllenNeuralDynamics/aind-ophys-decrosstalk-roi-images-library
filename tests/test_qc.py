@@ -137,7 +137,7 @@ class TestQualityControlDocument(unittest.TestCase):
         """The project-standard grouping is applied."""
         metric = qc.build_coupled_fov_metric("VISp_0", "VISl_4", "ref.png")
         document = qc.build_quality_control([metric])
-        self.assertEqual(document.default_grouping, ["evaluation"])
+        self.assertEqual(document.default_grouping, ["type", "evaluation"])
         self.assertEqual(len(document.metrics), 1)
 
     def test_write_round_trips(self) -> None:
